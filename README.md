@@ -7,7 +7,7 @@ Natural-language mechanical engineering & **FreeCAD 1.0+ / 26.x** parametric CAD
 - Bonus standalone parametric FreeCAD generators: **NEMA23 gearbox housing**, **articulated 5-finger robot hand**, **GR-TECH bionic hand**, and **stealth open-palm bionic hand**
 
 > **Model weights, LoRA checkpoints, and the 30k dataset** are hosted on Hugging Face Hub:
-> **https://huggingface.co/cenk00** *(too large for GitHub)*
+> **https://huggingface.co/cenk00/Freecad_Desinge_Engine** *(too large for GitHub)*
 
 ---
 
@@ -45,7 +45,7 @@ Freecad_Desinge_Engine/
    ```
    Or directly once published on Hugging Face:
    ```bash
-   ollama run hf.co/cenk00/gemma4-e4b-freecad:Q4_K_M
+   ollama run hf.co/cenk00/Freecad_Desinge_Engine:Q4_K_M
    ```
 
 2. **Run the end-to-end engineering + FreeCAD bridge:**
@@ -75,6 +75,11 @@ Freecad_Desinge_Engine/
 
 ---
 
-## License
+## License / Lisans
 
-Code and CAD models are shared under the MIT License (verify base Gemma model license terms separately on Hugging Face).
+Copyright (c) 2026 **Cenk Belit**.
+
+- **Kod, scriptler, veri setleri ve 3D CAD modelleri:** **[CC BY-NC 4.0](LICENSE)** (Atıf-TicariOlmayan 4.0 Uluslararası).
+  - ✅ **Öğrenciler, araştırmacılar ve bireysel kullanıcılar** kaynak göstererek ücretsiz kullanabilir, değiştirebilir ve paylaşabilir.
+  - ❌ **Şirketler ve ticari kullanım kesinlikle yasaktır** (yazılı izin olmadan ticari ürün/hizmetlerde kullanılamaz).
+- **Model ağırlıkları (`gemma-4-E4B-it` fine-tune):** Ek olarak Google'ın temel [Gemma Terms of Use](https://ai.google.dev/gemma/terms) şartlarına tabidir.

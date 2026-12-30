@@ -1,0 +1,43 @@
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+
+Copyright (c) 2026 Cenk Belit (https://github.com/Cnek00 | https://huggingface.co/cenk00)
+
+Summary of Terms (Turkish & English)
+====================================
+
+TÜRKÇE:
+Bu depodaki kodlar, veri setleri, scriptler ve 3D CAD modelleri (`.FCStd`, `.step`)
+"Creative Commons Atıf-TicariOlmayan 4.0 Uluslararası" (CC BY-NC 4.0) lisansı
+ile paylaşılmaktadır.
+
+- SERBEST: Öğrenciler, araştırmacılar ve bireysel kullanıcılar eğitim, öğrenme,
+  kişisel projeler ve ticari olmayan araştırmalar için kaynak göstererek
+  kopyalayabilir, değiştirebilir ve paylaşabilir.
+- YASAK: Şirketler veya bireyler tarafından doğrudan ya da dolaylı hiçbir
+  **ticari amaçla kullanılamaz**, satılamaz veya ticari bir ürün/hizmetin
+  parçası haline getirilemez. Ticari lisans izni için proje sahibi ile
+  iletişime geçilmelidir.
+
+ENGLISH:
+The source code, scripts, datasets, and 3D CAD models (`.FCStd`, `.step`) in
+this repository are licensed under the Creative Commons Attribution-NonCommercial
+4.0 International License (CC BY-NC 4.0).
+
+Full license text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+You are free to:
+- Share — copy and redistribute the material in any medium or format
+- Adapt — remix, transform, and build upon the material
+
+Under the following terms:
+- Attribution — You must give appropriate credit to Cenk Belit.
+- NonCommercial — You may NOT use the material for commercial purposes
+  without explicit written permission from the copyright holder.
+
+Note on Model Weights:
+Fine-tuned Gemma model weights remain additionally subject to Google's
+underlying Gemma Terms of Use (https://ai.google.dev/gemma/terms).
+
+Disclaimer:
+THIS WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED.
