@@ -1,0 +1,32 @@
+{
+  "PLA": {
+    "name": "PLA", "density_kgm3": 1240, "E_gpa": 3.5, "yield_mpa": 50,
+    "contact_allow_mpa": 35, "mu": 0.35, "max_temp_c": 55, "process": "3D Baskı (FDM)",
+    "backlash_mm": 0.20, "min_wall_mm": 1.2, "fatigue_factor": 0.25, "basquin_b": 0.12, "nu": 0.36
+  },
+  "PETG": {
+    "name": "PETG", "density_kgm3": 1270, "E_gpa": 2.2, "yield_mpa": 50,
+    "contact_allow_mpa": 40, "mu": 0.30, "max_temp_c": 70, "process": "3D Baskı (FDM)",
+    "backlash_mm": 0.18, "min_wall_mm": 1.2, "fatigue_factor": 0.25, "basquin_b": 0.12, "nu": 0.36
+  },
+  "CF-PETG": {
+    "name": "CF-PETG", "density_kgm3": 1340, "E_gpa": 6.2, "yield_mpa": 72,
+    "contact_allow_mpa": 58, "mu": 0.24, "max_temp_c": 85, "process": "3D Baskı (Karbon takviyeli)",
+    "backlash_mm": 0.16, "min_wall_mm": 1.4, "fatigue_factor": 0.32, "basquin_b": 0.10, "nu": 0.32
+  },
+  "PA12_Nylon": {
+    "name": "PA12_Nylon", "density_kgm3": 1010, "E_gpa": 1.7, "yield_mpa": 48,
+    "contact_allow_mpa": 38, "mu": 0.28, "max_temp_c": 110, "process": "SLS 3D Baskı",
+    "backlash_mm": 0.12, "min_wall_mm": 1.5, "fatigue_factor": 0.30, "basquin_b": 0.11, "nu": 0.38
+  },
+  "Al6061": {
+    "name": "Al6061", "density_kgm3": 2700, "E_gpa": 69.0, "yield_mpa": 276,
+    "contact_allow_mpa": 220, "mu": 0.20, "max_temp_c": 150, "process": "CNC İşleme",
+    "backlash_mm": 0.06, "min_wall_mm": 1.0, "fatigue_factor": 0.35, "basquin_b": 0.09, "nu": 0.33
+  },
+  "C45_Steel": {
+    "name": "C45_Steel", "density_kgm3": 7850, "E_gpa": 210.0, "yield_mpa": 490,
+    "contact_allow_mpa": 500, "mu": 0.15, "max_temp_c": 300, "process": "CNC / Taşlama",
+    "backlash_mm": 0.05, "min_wall_mm": 1.5, "fatigue_factor": 0.45, "basquin_b": 0.085, "nu": 0.30
+  }
+}

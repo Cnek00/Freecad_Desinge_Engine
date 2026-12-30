@@ -1,0 +1,18 @@
+{
+  "MG996R": {
+    "name": "MG996R servo", "rpm": 55, "torque_nm": 0.8, "efficiency": 0.55,
+    "max_temp_c": 70, "R_th": 5.0, "weight_g": 55, "shaft": "D-şaft 5.8mm", "shaft_d_mm": 5.8
+  },
+  "NEMA17": {
+    "name": "NEMA17 step motor", "rpm": 300, "torque_nm": 0.4, "efficiency": 0.70,
+    "max_temp_c": 90, "R_th": 4.0, "weight_g": 280, "shaft": "D-şaft 5.0mm", "shaft_d_mm": 5.0
+  },
+  "NEMA23": {
+    "name": "NEMA23 step motor", "rpm": 600, "torque_nm": 1.2, "efficiency": 0.72,
+    "max_temp_c": 100, "R_th": 3.0, "weight_g": 1000, "shaft": "D-şaft 8.0mm", "shaft_d_mm": 8.0
+  },
+  "BLDC_400W": {
+    "name": "BLDC 400W fırçasız motor", "rpm": 3000, "torque_nm": 1.27, "efficiency": 0.88,
+    "max_temp_c": 120, "R_th": 2.0, "weight_g": 900, "shaft": "D-şaft 8.0mm", "shaft_d_mm": 8.0
+  }
+}
