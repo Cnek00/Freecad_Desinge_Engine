@@ -39,6 +39,10 @@ Natural-language mechanical engineering & **FreeCAD 1.0+ / 26.x** parametric CAD
 
 ### Comparison: Claude `nova_arm` (CadQuery) vs. Our `robot_arm_6dof` (FreeCAD Design Engine)
 
+![Side-by-side 6-DOF Motion Comparison](docs/screenshots/nova_vs_ours_motion.gif)
+
+- Download full video: [nova_vs_ours_motion.mp4](docs/screenshots/nova_vs_ours_motion.mp4) | Solo GIFs: [NOVA](docs/screenshots/nova_arm_motion.gif) · [Our 6-DOF Arm](docs/screenshots/robot_arm_6dof_motion.gif)
+
 | Criterion | Claude `nova_arm` (CadQuery) | Our `robot_arm_6dof` (FreeCAD) |
 |---|---|---|
 | **CAD Solid Count & Detail** | **92 solids** (armor plates, cyan light rings, twisted helix forearm, 3-jaw articulated gripper) | **18 structural solids** (clean modular mechanical sub-assemblies) |
