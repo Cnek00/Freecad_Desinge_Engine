@@ -141,9 +141,15 @@ def poly_prism_xy(pts_xy, z0, z1):
 
 
 def rot_shape(shape, center: App.Vector, axis: App.Vector, deg: float):
-    s = shape.copy()
-    s.rotate(center, axis, deg)
-    return s
+    """Bake rotation permanently into B-Rep geometry (Placement stays pure Identity!)."""
+    if abs(deg) < 1e-9:
+        return shape.copy()
+    m1 = App.Matrix()
+    m1.move(V(-center.x, -center.y, -center.z))
+    r = App.Rotation(axis, deg).toMatrix()
+    m2 = App.Matrix()
+    m2.move(center)
+    return shape.transformGeometry(m2.multiply(r).multiply(m1))
 
 
 def helix_blade(r_in, r_out, half_w_deg, z0, z1, twist_deg, phase_deg, n_sec=10):
@@ -167,9 +173,10 @@ def helix_blade(r_in, r_out, half_w_deg, z0, z1, twist_deg, phase_deg, n_sec=10)
     return Part.makeLoft(wires, True, False)
 
 
-# =========================================================================
-# MODEL REGISTRY
-# =========================================================================
+def pose_shape(shape, center: App.Vector, axis: App.Vector, deg: float):
+    s = shape.copy()
+    s.rotate(center, axis, deg)
+    return s
 class NovaXBuilder:
     def __init__(self):
         self.parts = []  # list of (name, group_idx, shape, color)
@@ -797,7 +804,7 @@ def run_verification(parts):
         table_angles = []
         upstream = [(ug, group_comp[ug]) for ug in range(0, g_piv)]
         for ang in range(lo, hi + 1, 5):
-            mv = rot_shape(moving, V(0, 0, z_piv), V(0, 1, 0), float(ang))
+            mv = pose_shape(moving, V(0, 0, z_piv), V(0, 1, 0), float(ang))
             for ug, ush in upstream:
                 v = overlap_vol(mv, ush)
                 if v > 1.0:
