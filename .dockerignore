@@ -1,0 +1,16 @@
+# Exclude large local model weights, caches, git history, and generated outputs from Docker build context
+.git/
+.gitignore
+data/
+Colab Notebooks/
+gemma4_freecad_project/checkpoints_e4b/
+gemma4_freecad_project/gemma4_e4b_freecad_16bit/
+gemma4_freecad_project/gemma4_e4b_freecad_gguf/
+gemma4_freecad_project/gemma4_e4b_freecad_gguf_gguf/
+gemma4_freecad_project/cad_outputs*/
+gemma4_freecad_project/*.jsonl
+**/__pycache__/
+**/*.pyc
+.DS_Store
+*.part
+*.FCBak

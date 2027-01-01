@@ -12,6 +12,9 @@ gemma4_freecad_project/gemma4_e4b_freecad_gguf_gguf/
 # Large dataset (>100 MB, hosted on Hugging Face Hub)
 gemma4_freecad_project/engineering_physics_v3_30k.jsonl
 
+# Runtime Docker batch queue & outputs
+data/
+
 # Caches & OS files
 .cache/
 __pycache__/

@@ -1,0 +1,54 @@
+services:
+  # -------------------------------------------------------------------------
+  # Shared LLM inference server (optional on Linux/GPU production servers)
+  # Activate with: docker compose --profile gpu up -d
+  # On macOS dev, leave profile off and point OLLAMA_URL to host.docker.internal
+  # -------------------------------------------------------------------------
+  ollama:
+    image: ollama/ollama:latest
+    container_name: freecad-ollama
+    profiles: ["gpu"]
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  # -------------------------------------------------------------------------
+  # Scalable headless FreeCAD CAD worker pool
+  # Example (6 parallel workers):
+  #   docker compose up --build --scale freecad-worker=6
+  # Example (10 parallel workers for 1,000-1,200 part batch):
+  #   docker compose up --build --scale freecad-worker=10
+  # -------------------------------------------------------------------------
+  freecad-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: freecad-design-engine-worker:latest
+    restart: unless-stopped
+    environment:
+      - DATA_DIR=/data
+      - OLLAMA_URL=${OLLAMA_URL:-http://host.docker.internal:11434/api/chat}
+      - MODEL_NAME=${MODEL_NAME:-gemma4-freecad:latest}
+      - POLL_INTERVAL=${POLL_INTERVAL:-1.0}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/data
+    deploy:
+      replicas: ${WORKERS:-6}
+      resources:
+        limits:
+          cpus: "${WORKER_CPUS:-2.0}"
+          memory: ${WORKER_MEM:-4G}
+
+volumes:
+  ollama_data:
