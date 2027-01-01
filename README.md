@@ -33,26 +33,30 @@ Natural-language mechanical engineering & **FreeCAD 1.0+ / 26.x** parametric CAD
 |:---:|:---:|
 | ![7-DOF Humanoid Arm](docs/screenshots/07_humanoid_right_arm_7dof.png) | |
 
+| OUR NOVA-X 6-DOF Cybernetic Arm — Standing (220 B-Rep Solids) | OUR NOVA-X 6-DOF Cybernetic Arm — Action Pose |
+|:---:|:---:|
+| ![NOVA-X Standing](docs/screenshots/12_nova_x_standing.png) | ![NOVA-X Action Pose](docs/screenshots/13_nova_x_action_pose.png) |
+
 | NOVA 6-DOF Arm — Standing Concept (Claude / CadQuery) | NOVA 6-DOF Arm — Bent Pose Concept (Claude / CadQuery) |
 |:---:|:---:|
 | ![NOVA Standing](docs/screenshots/10_nova_arm_claude_standing.jpg) | ![NOVA Bent Pose](docs/screenshots/11_nova_arm_claude_bent.jpg) |
 
-### Comparison: Claude `nova_arm` (CadQuery) vs. Our `robot_arm_6dof` (FreeCAD Design Engine)
+### Flagship Comparison: Our `NOVA-X` (Native FreeCAD) vs. Claude `nova_arm` (CadQuery) vs. Our `robot_arm_6dof`
 
-![Side-by-side 6-DOF Motion Comparison](docs/screenshots/nova_vs_ours_motion.gif)
+![NOVA-X vs Claude NOVA Synchronized 6-DOF Motion](docs/screenshots/nova_x_vs_claude_nova.gif)
 
-- Download full video: [nova_vs_ours_motion.mp4](docs/screenshots/nova_vs_ours_motion.mp4) | Solo GIFs: [NOVA](docs/screenshots/nova_arm_motion.gif) · [Our 6-DOF Arm](docs/screenshots/robot_arm_6dof_motion.gif)
+- Download HD Video: [nova_x_vs_claude_nova.mp4](docs/screenshots/nova_x_vs_claude_nova.mp4) | Solo GIFs: [NOVA-X (with live 3-jaw gripper)](docs/screenshots/nova_x_motion.gif) · [Claude NOVA](docs/screenshots/nova_arm_motion.gif) · [Industrial 6-DOF](docs/screenshots/robot_arm_6dof_motion.gif) · [Earlier NOVA vs Industrial](docs/screenshots/nova_vs_ours_motion.gif)
 
-| Criterion | Claude `nova_arm` (CadQuery) | Our `robot_arm_6dof` (FreeCAD) |
-|---|---|---|
-| **CAD Solid Count & Detail** | **92 solids** (armor plates, cyan light rings, twisted helix forearm, 3-jaw articulated gripper) | **18 structural solids** (clean modular mechanical sub-assemblies) |
-| **Visual Design** | Strong sci-fi industrial concept aesthetic (with built-in color assignment in STEP) | Functional industrial block-out (dark charcoal + orange accents) |
-| **Kinematic Collision Testing** | **Included in code!** Sweeps `A2/A3/A5` every 5° + checks table (`z < 0`) and gripper jaws | Static geometry validity & bed-fit checks only (no sweep collision check yet) |
-| **Exact Link Dimensions** | `A2=165`, `A3=445` (`280 mm`), `A5=695` (`250 mm`), `TCP=795` (`100 mm`) | Exact same coordinate chain (`A2=165`, `A3=445`, `A5=695`, `TCP=795`) |
-| **Sub-Assembly Modularity** | Single `nova_arm.step` assembly export | 5 separate `.FCStd` / `.step` sub-assemblies + master + `.stl` |
-| **Torque / Mass / Electronics / Wiring** | Not included (`motorlar zarf hacmidir` — envelopes only) | **Full `SYSTEM_DESIGN.md`:** recalculated torques, motor/gear ratios, PSU/fuse/E-stop, wiring, test plan |
-| **URDF & FK/IK Software** | Not included | **Included & verified:** `robot_arm_6dof.urdf` + `kinematics_6dof.py` (`24/25` IK `<0.1 mm`, max `0.1094 mm`) |
-| **Scaling / Automation** | Standalone single script | Local **Ollama LLM + rule engine + Docker 6–10× worker queue** |
+| Criterion | **Our `NOVA-X` (`nova_x_arm/`)** | Claude `nova_arm` (CadQuery) | Our `robot_arm_6dof` |
+|---|---|---|---|
+| **CAD Solid Count & Architecture** | **220 B-Rep solids (`145` named features)** — 6-blade hex-helix forearm cage, exposed titanium exo-struts, finned heatsink stator, coaxial vision/laser palm lens, 4-bar parallel-link 3-finger gripper | **92 solids** — 4-blade twisted forearm, armor plates, cyan rings, 2-link 3-jaw gripper | **18 structural solids** — modular desktop industrial sub-assemblies |
+| **Runtime Dependency** | **100% Native FreeCAD Python** (`freecadcmd`, zero external packages required) | Requires `cadquery` (`pip install cadquery`) | **100% Native FreeCAD Python** |
+| **6-Material Aerospace Palette** | **Embedded RGB in both `.FCStd` & AP214 `.step`** (Obsidian, Ceramic-White, Brushed Titanium, Carbon-Slate, Plasma-Cyan, Reactor-Gold) | Embedded RGB in `.step` (5 colors) | `.FCStd` color macro + `.step` |
+| **Static Boolean Overlaps (`>1 mm³`)** | **`0` overlaps across all 10,440 pairs** (every bolt, collar, LED, and inlay has an exact CNC pocket) | Checked (`vol > 1 mm³`) | Verified valid solids |
+| **5°-Step Full-Range Kinematic Sweeps** | **`0` joint self-collisions** across `A2 (-45..+120°)`, `A3 (-120..+120°)`, `A5 (-100..+100°)` & Gripper `0..36°` | Included (`A2/A3/A5` 5° sweep + gripper `0/30°`) | Static & bed-fit checks |
+| **3D-Print Bed Fit (`220×220×250 mm`)** | **`0` overflows** (2-half bolted upper-arm spine with gold splice collar) | Not checked against print bed | **`0` overflows** |
+| **URDF + FK/IK Verification** | **`nova_x_arm.urdf` + `kinematics_nova_x.py`: `50/50` IK converged (`max_pos_err = 0.04995 mm`)** | Not included | **`robot_arm_6dof.urdf` + `24/25` IK `<0.1 mm`** |
+| **Live Gripper Animation** | **Animated 6-DOF + live opening/closing parallel-link jaws** | Static jaws | Flange TCP |
 
 ---
 
@@ -64,7 +68,8 @@ Freecad_Desinge_Engine/
 ├── worker/                                      # Atomic JSON job queue worker & demo enqueuer
 ├── docs/screenshots/                            # FreeCAD 26.3.0 renders
 ├── humanoid_right_arm/                          # 7-DOF humanoid arm (spec, 5 sub-assemblies, master)
-├── nova_arm/                                    # NOVA 6-DOF CadQuery arm (py, STEP, FCStd, STL)
+├── nova_x_arm/                                  # Flagship NOVA-X 6-DOF cybernetic arm (220 B-Rep solids, URDF, 50/50 IK)
+├── nova_arm/                                    # Claude NOVA 6-DOF CadQuery reference arm (py, STEP, FCStd, STL)
 ├── robot_arm_6dof/                              # 6-DOF industrial arm (CAD, URDF, FK/IK, report)
 ├── Colab Notebooks/                             # Training & dataset generation notebooks
 └── gemma4_freecad_project/

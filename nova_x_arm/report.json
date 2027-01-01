@@ -1,0 +1,46 @@
+{
+  "model": "NOVA-X 6-DOF Futuristic Cybernetic Arm",
+  "named_part_features": 145,
+  "total_brep_solids": 220,
+  "invalid_parts": [],
+  "bed_220x220x250_overflow": [],
+  "static_overlaps_gt_1mm3": [],
+  "kinematic_5deg_sweeps": {
+    "A2_pitch": {
+      "range_deg": [
+        -45,
+        120
+      ],
+      "self_collisions": {},
+      "table_plane_z_lt_0_deg": [
+        105,
+        120
+      ]
+    },
+    "A3_pitch": {
+      "range_deg": [
+        -120,
+        120
+      ],
+      "self_collisions": {},
+      "table_plane_z_lt_0_deg": []
+    },
+    "A5_pitch": {
+      "range_deg": [
+        -100,
+        100
+      ],
+      "self_collisions": {},
+      "table_plane_z_lt_0_deg": []
+    }
+  },
+  "gripper_jaw_sweep_collisions": {},
+  "total_volume_cm3": 3546.44,
+  "estimated_mass_kg": 5.227,
+  "bbox_mm": [
+    192.0,
+    197.4,
+    904.3
+  ],
+  "verification_time_s": 85.98
+}

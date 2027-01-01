@@ -1,0 +1,107 @@
+<?xml version="1.0"?>
+<robot name="nova_x_6dof_cybernetic_arm">
+  <!-- NOVA-X 6-DOF Cybernetic Manipulator + 3-Finger Parallel-Link Gripper -->
+  <!-- Exact link coordinates matching nova_x_arm.py:
+       Base -> A1: 0.090 m | A1 -> A2: 0.075 m (Z_A2 = 0.165 m)
+       A2 -> A3  : 0.280 m (Z_A3 = 0.445 m)
+       A3 -> A4  : 0.090 m (Z_A4 = 0.535 m)
+       A4 -> A5  : 0.160 m (Z_A5 = 0.695 m, A3->A5 = 0.250 m)
+       A5 -> A6  : 0.070 m (Z_A6 = 0.765 m)
+       A6 -> TCP : 0.030 m (Z_TCP = 0.795 m, A5->TCP = 0.100 m)
+       Gripper grasp center: +0.088 m above TCP (Z = 0.883 m)
+  -->
+  <material name="obsidian"><color rgba="0.07 0.08 0.10 1.0"/></material>
+  <material name="ceramic_white"><color rgba="0.90 0.92 0.95 1.0"/></material>
+  <material name="titanium"><color rgba="0.60 0.65 0.72 1.0"/></material>
+  <material name="plasma_cyan"><color rgba="0.00 0.88 1.00 1.0"/></material>
+  <material name="reactor_gold"><color rgba="0.96 0.64 0.12 1.0"/></material>
+
+  <link name="base_link">
+    <visual><origin xyz="0 0 0.045"/><geometry><cylinder radius="0.084" length="0.090"/></geometry><material name="obsidian"/></visual>
+    <inertial><origin xyz="0 0 0.042"/><mass value="1.55"/><inertia ixx="0.0042" iyy="0.0042" izz="0.0064" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="A1" type="revolute">
+    <parent link="base_link"/><child link="shoulder_turret_link"/>
+    <origin xyz="0 0 0.090" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.792527" upper="2.792527" effort="18.0" velocity="2.2"/>
+  </joint>
+
+  <link name="shoulder_turret_link">
+    <visual><origin xyz="0 0 0.0375"/><geometry><cylinder radius="0.064" length="0.075"/></geometry><material name="ceramic_white"/></visual>
+    <inertial><origin xyz="0 0 0.045"/><mass value="1.10"/><inertia ixx="0.0024" iyy="0.0026" izz="0.0031" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="A2" type="revolute">
+    <parent link="shoulder_turret_link"/><child link="upper_arm_link"/>
+    <origin xyz="0 0 0.075" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.785398" upper="2.094395" effort="34.0" velocity="1.8"/>
+  </joint>
+
+  <link name="upper_arm_link">
+    <visual><origin xyz="0 0 0.140"/><geometry><box size="0.068 0.056 0.280"/></geometry><material name="ceramic_white"/></visual>
+    <inertial><origin xyz="0 0 0.145"/><mass value="0.98"/><inertia ixx="0.0068" iyy="0.0071" izz="0.0012" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="A3" type="revolute">
+    <parent link="upper_arm_link"/><child link="elbow_knuckle_link"/>
+    <origin xyz="0 0 0.280" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.094395" upper="2.094395" effort="14.0" velocity="2.2"/>
+  </joint>
+
+  <link name="elbow_knuckle_link">
+    <visual><origin xyz="0 0 0.045"/><geometry><cylinder radius="0.029" length="0.090"/></geometry><material name="ceramic_white"/></visual>
+    <inertial><origin xyz="0 0 0.045"/><mass value="0.48"/><inertia ixx="0.0008" iyy="0.0008" izz="0.0004" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="A4" type="revolute">
+    <parent link="elbow_knuckle_link"/><child link="helix_forearm_link"/>
+    <origin xyz="0 0 0.090" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.967060" upper="2.967060" effort="4.5" velocity="3.2"/>
+  </joint>
+
+  <link name="helix_forearm_link">
+    <visual><origin xyz="0 0 0.080"/><geometry><cylinder radius="0.031" length="0.160"/></geometry><material name="titanium"/></visual>
+    <inertial><origin xyz="0 0 0.082"/><mass value="0.68"/><inertia ixx="0.0018" iyy="0.0018" izz="0.0005" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="A5" type="revolute">
+    <parent link="helix_forearm_link"/><child link="gimbal_wrist_link"/>
+    <origin xyz="0 0 0.160" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.745329" upper="1.745329" effort="3.8" velocity="3.5"/>
+  </joint>
+
+  <link name="gimbal_wrist_link">
+    <visual><origin xyz="0 0 0.035"/><geometry><cylinder radius="0.022" length="0.070"/></geometry><material name="ceramic_white"/></visual>
+    <inertial><origin xyz="0 0 0.035"/><mass value="0.26"/><inertia ixx="0.0002" iyy="0.0002" izz="0.0001" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="A6" type="revolute">
+    <parent link="gimbal_wrist_link"/><child link="iso_flange_link"/>
+    <origin xyz="0 0 0.070" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.141593" upper="3.141593" effort="1.8" velocity="4.5"/>
+  </joint>
+
+  <link name="iso_flange_link">
+    <visual><origin xyz="0 0 0.015"/><geometry><cylinder radius="0.024" length="0.030"/></geometry><material name="reactor_gold"/></visual>
+    <inertial><origin xyz="0 0 0.015"/><mass value="0.14"/><inertia ixx="0.00008" iyy="0.00008" izz="0.00006" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="tcp_fixed" type="fixed">
+    <parent link="iso_flange_link"/><child link="tcp_flange"/>
+    <origin xyz="0 0 0.030" rpy="0 0 0"/>
+  </joint>
+  <link name="tcp_flange"/>
+
+  <joint name="gripper_grasp_fixed" type="fixed">
+    <parent link="tcp_flange"/><child link="gripper_grasp_center"/>
+    <origin xyz="0 0 0.088" rpy="0 0 0"/>
+  </joint>
+  <link name="gripper_grasp_center"/>
+</robot>
