@@ -1,0 +1,42 @@
+{
+  "sub_assemblies": {
+    "01_shoulder_futuristic": {
+      "parts": 6,
+      "invalid": 0,
+      "bed_overflow": 0,
+      "mass_kg": 0.827
+    },
+    "02_upper_arm_300mm": {
+      "parts": 7,
+      "invalid": 0,
+      "bed_overflow": 0,
+      "mass_kg": 0.711
+    },
+    "03_elbow_joint": {
+      "parts": 3,
+      "invalid": 0,
+      "bed_overflow": 0,
+      "mass_kg": 0.306
+    },
+    "04_forearm_260mm": {
+      "parts": 8,
+      "invalid": 0,
+      "bed_overflow": 0,
+      "mass_kg": 0.579
+    },
+    "05_wrist_and_hand_180mm": {
+      "parts": 31,
+      "invalid": 0,
+      "bed_overflow": 0,
+      "mass_kg": 0.285
+    }
+  },
+  "total_parts": 55,
+  "invalid_count": 0,
+  "total_mass_kg": 2.708,
+  "mass_by_material_kg": {
+    "CF-PETG": 1.527,
+    "Al6061": 0.906,
+    "C45": 0.275
+  }
+}

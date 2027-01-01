@@ -1,0 +1,62 @@
+{
+  "project": "Humanoid_Right_Arm_7DOF",
+  "version": "1.0",
+  "units": {"length": "mm", "mass": "kg", "torque": "Nm"},
+  "print_envelope_mm": {"x": 220.0, "y": 220.0, "z": 250.0},
+  "print_clearance_mm": 0.2,
+  "safety_factor_min": 2.0,
+  "dimensions_mm": {
+    "upper_arm_len": 300.0,
+    "forearm_len": 260.0,
+    "hand_len": 180.0
+  },
+  "target_masses_kg": {
+    "upper_arm": 0.90,
+    "forearm": 0.70,
+    "hand": 0.35,
+    "payload": 0.50
+  },
+  "materials": {
+    "CF-PETG": {"density_kgm3": 1340.0, "yield_mpa": 72.0, "color": [0.16, 0.17, 0.19]},
+    "Al6061":  {"density_kgm3": 2700.0, "yield_mpa": 276.0, "color": [0.74, 0.76, 0.79]},
+    "C45":     {"density_kgm3": 7850.0, "yield_mpa": 490.0, "color": [0.46, 0.48, 0.52]}
+  },
+  "dof_limits_deg": {
+    "shoulder_flexion": [-45, 150],
+    "shoulder_abduction": [0, 120],
+    "humeral_rotation": [-70, 70],
+    "elbow_flexion": [0, 135],
+    "forearm_pronation": [-80, 80],
+    "wrist_flexion": [-60, 60],
+    "wrist_deviation": [-20, 30]
+  },
+  "interfaces": {
+    "torso_to_shoulder": {
+      "bolt_pattern": "6x M5 on PCD 80 mm",
+      "pilot_d_mm": 44.0,
+      "cable_bore_mm": 12.0
+    },
+    "shoulder_to_upper_arm": {
+      "bolt_pattern": "4x M4 on PCD 36 mm",
+      "shaft_d_mm": 16.0,
+      "cable_bore_mm": 10.0,
+      "z_plane_mm": 0.0
+    },
+    "upper_arm_to_elbow": {
+      "bolt_pattern": "4x M4 on PCD 34 mm",
+      "shaft_d_mm": 14.0,
+      "cable_bore_mm": 9.0,
+      "z_plane_mm": -300.0
+    },
+    "elbow_to_forearm": {
+      "bolt_pattern": "4x M4 on PCD 32 mm",
+      "shaft_d_mm": 12.0,
+      "cable_bore_mm": 8.0
+    },
+    "forearm_to_wrist": {
+      "bolt_pattern": "4x M3 on PCD 28 mm",
+      "shaft_d_mm": 10.0,
+      "cable_bore_mm": 6.0
+    }
+  }
+}

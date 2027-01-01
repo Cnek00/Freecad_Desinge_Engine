@@ -1,0 +1,46 @@
+{
+  "project": "Desktop_6DOF_Industrial_Robot_Arm",
+  "units": {"length": "mm", "mass": "kg", "torque": "Nm", "angle": "deg"},
+  "coordinate_system": "Right-handed Z-up; origin at Base bottom center (0,0,0); A2 pivot at (0,0,165); home pose vertical (+Z)",
+  "print_envelope_mm": [220.0, 220.0, 250.0],
+  "print_clearance_mm": 0.2,
+  "link_lengths_mm": {
+    "base_to_A2_z": 165.0,
+    "A2_to_A3": 280.0,
+    "A3_to_A5": 250.0,
+    "A5_to_TCP": 100.0
+  },
+  "payload_kg": 0.5,
+  "repeatability_target_mm": 1.0,
+  "joint_limits_deg": {
+    "A1": [-160, 160],
+    "A2": [-45, 120],
+    "A3": [-120, 120],
+    "A4": [-170, 170],
+    "A5": [-100, 100],
+    "A6": [-180, 180]
+  },
+  "mass_assumptions_kg": {
+    "upper_arm": 1.0,
+    "A3_drive": 0.6,
+    "forearm": 0.8,
+    "wrist_tool_mount": 0.4,
+    "payload": 0.5
+  },
+  "interfaces": {
+    "A5_to_A6_flange": {"shaft_d_mm": 8.0, "bolt_pattern": "4x M3 PCD 24 mm", "cable_bore_mm": 5.0},
+    "A4_to_A5_wrist":  {"shaft_d_mm": 10.0, "bolt_pattern": "4x M3 PCD 30 mm", "cable_bore_mm": 7.0},
+    "A3_to_A4_forearm":{"shaft_d_mm": 12.0, "bolt_pattern": "4x M4 PCD 38 mm", "cable_bore_mm": 9.0},
+    "A2_to_A3_elbow":  {"shaft_d_mm": 14.0, "bolt_pattern": "6x M4 PCD 44 mm", "cable_bore_mm": 10.0},
+    "A1_to_A2_shoulder":{"shaft_d_mm": 16.0, "bolt_pattern": "6x M5 PCD 56 mm", "cable_bore_mm": 12.0},
+    "Base_to_table":   {"pilot_d_mm": 110.0, "bolt_pattern": "4x M6 corners 148x148 mm", "cable_bore_mm": 16.0}
+  },
+  "drivetrain": {
+    "A1": {"motor": "NEMA23 1.2 Nm", "ratio": 10.0, "eff": 0.85, "rated_hold_nm": 10.2},
+    "A2": {"motor": "NEMA23 2.0 Nm", "ratio": 20.0, "eff": 0.78, "rated_hold_nm": 31.2, "note": "With gas-spring/torsion counterbalance reduces peak ~40%"},
+    "A3": {"motor": "NEMA23 1.2 Nm", "ratio": 10.0, "eff": 0.82, "rated_hold_nm": 9.84},
+    "A4": {"motor": "NEMA17 0.45 Nm", "ratio": 5.0, "eff": 0.85, "rated_hold_nm": 1.91},
+    "A5": {"motor": "NEMA17 0.45 Nm", "ratio": 5.0, "eff": 0.85, "rated_hold_nm": 1.91},
+    "A6": {"motor": "NEMA14 0.18 Nm", "ratio": 4.0, "eff": 0.85, "rated_hold_nm": 0.61}
+  }
+}

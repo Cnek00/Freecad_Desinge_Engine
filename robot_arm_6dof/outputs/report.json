@@ -1,0 +1,38 @@
+{
+  "sub_assemblies": {
+    "01_A5_A6_wrist_flange": {
+      "parts": 4,
+      "invalid": 0,
+      "bed_overflow": 0,
+      "mass_kg": 0.367
+    },
+    "02_A4_forearm_roll": {
+      "parts": 3,
+      "invalid": 0,
+      "bed_overflow": 0,
+      "mass_kg": 0.761
+    },
+    "03_A3_elbow_joint": {
+      "parts": 3,
+      "invalid": 0,
+      "bed_overflow": 0,
+      "mass_kg": 0.959
+    },
+    "04_A2_upper_arm_280mm": {
+      "parts": 5,
+      "invalid": 0,
+      "bed_overflow": 0,
+      "mass_kg": 1.083
+    },
+    "05_A1_turret_and_base": {
+      "parts": 3,
+      "invalid": 0,
+      "bed_overflow": 0,
+      "mass_kg": 4.428
+    }
+  },
+  "total_parts": 18,
+  "invalid": 0,
+  "bed_overflow": 0,
+  "total_mass_kg": 7.598
+}

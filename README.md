@@ -11,11 +11,36 @@ Natural-language mechanical engineering & **FreeCAD 1.0+ / 26.x** parametric CAD
 
 ---
 
+## Showcase Gallery (Rendered directly in FreeCAD 26.3.0)
+
+| CF-PETG 4:1 Planetary Gearbox | Al6061 + NEMA23 5:1 Gearbox |
+|:---:|:---:|
+| ![CF-PETG Planetary Gearbox](docs/screenshots/01_planetary_gearbox_cfpetg.png) | ![Al6061 NEMA23 Gearbox](docs/screenshots/02_planetary_gearbox_al6061_nema23.png) |
+
+| NEMA23 Outer Housing & M5 Flange | 6-DOF Desktop Industrial Robot Arm |
+|:---:|:---:|
+| ![NEMA23 Housing](docs/screenshots/03_nema23_housing_flange.png) | ![6-DOF Industrial Robot Arm](docs/screenshots/08_industrial_robot_arm_6dof.png) |
+
+| GR-TECH Inspired Bionic Hand (66 Parts) | Stealth Open-Palm Bionic Hand (65 Parts) |
+|:---:|:---:|
+| ![GR-TECH Bionic Hand](docs/screenshots/04_grtech_bionic_hand.png) | ![Stealth Bionic Hand](docs/screenshots/05_stealth_bionic_hand.png) |
+
+| Futuristic 7-DOF Humanoid Right Arm (55 Parts) | Sculpted 3D Flower Bouquet (23 Parts) |
+|:---:|:---:|
+| ![7-DOF Humanoid Arm](docs/screenshots/07_humanoid_right_arm_7dof.png) | ![Flower Bouquet](docs/screenshots/06_flower_bouquet.png) |
+
+---
+
 ## Repository Structure
 
 ```text
 Freecad_Desinge_Engine/
-├── Colab Notebooks/                          # Training & dataset generation notebooks
+├── Dockerfile / docker-compose.yml / DOCKER.md  # Scalable 6–10x headless FreeCAD worker pool
+├── worker/                                      # Atomic JSON job queue worker & demo enqueuer
+├── docs/screenshots/                            # FreeCAD 26.3.0 renders
+├── humanoid_right_arm/                          # 7-DOF humanoid arm (spec, 5 sub-assemblies, master)
+├── robot_arm_6dof/                              # 6-DOF industrial arm (CAD, URDF, FK/IK, report)
+├── Colab Notebooks/                             # Training & dataset generation notebooks
 └── gemma4_freecad_project/
     ├── rule_engine_01.py                     # Material/motor lookup & unit normalizer (diameter -> radius)
     ├── materials.json                        # PLA, PETG, CF-PETG, PA12_Nylon, Al6061, C45_Steel

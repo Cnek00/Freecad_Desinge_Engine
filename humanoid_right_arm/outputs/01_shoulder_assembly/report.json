@@ -1,0 +1,119 @@
+{
+  "parts": [
+    {
+      "name": "SH_01_Torso_Mount_Plate_CFPETG",
+      "material": "CF-PETG",
+      "printable": true,
+      "valid": true,
+      "volume_cm3": 101.3,
+      "mass_g": 135.8,
+      "bbox_mm": [
+        26.0,
+        100.0,
+        100.0
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "name": "SH_02_J1_Main_Shaft_Hub_C45",
+      "material": "C45",
+      "printable": false,
+      "valid": true,
+      "volume_cm3": 18.0,
+      "mass_g": 140.9,
+      "bbox_mm": [
+        74.0,
+        40.0,
+        40.0
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "name": "SH_03_J1_Bearing_6803_C45",
+      "material": "C45",
+      "printable": false,
+      "valid": true,
+      "volume_cm3": 1.5,
+      "mass_g": 11.9,
+      "bbox_mm": [
+        5.0,
+        26.0,
+        26.0
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "name": "SH_04_Flexion_Yoke_CFPETG",
+      "material": "CF-PETG",
+      "printable": true,
+      "valid": true,
+      "volume_cm3": 131.3,
+      "mass_g": 176.0,
+      "bbox_mm": [
+        58.0,
+        78.0,
+        66.0
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "name": "SH_05_J2_Abduction_Shaft_Al6061",
+      "material": "Al6061",
+      "printable": false,
+      "valid": true,
+      "volume_cm3": 7.8,
+      "mass_g": 21.1,
+      "bbox_mm": [
+        14.0,
+        14.0,
+        72.0
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "name": "SH_06_Abduction_Gimbal_CFPETG",
+      "material": "CF-PETG",
+      "printable": true,
+      "valid": true,
+      "volume_cm3": 59.2,
+      "mass_g": 79.4,
+      "bbox_mm": [
+        45.0,
+        44.0,
+        44.0
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "name": "SH_07_J3_Bearing_6804_C45",
+      "material": "C45",
+      "printable": false,
+      "valid": true,
+      "volume_cm3": 3.4,
+      "mass_g": 26.9,
+      "bbox_mm": [
+        32.0,
+        32.0,
+        7.0
+      ],
+      "fits_220x220x250": true
+    },
+    {
+      "name": "SH_08_UpperArm_Hub_Flange_Al6061",
+      "material": "Al6061",
+      "printable": false,
+      "valid": true,
+      "volume_cm3": 18.2,
+      "mass_g": 49.2,
+      "bbox_mm": [
+        48.0,
+        48.0,
+        22.0
+      ],
+      "fits_220x220x250": true
+    }
+  ],
+  "total_mass_kg": 0.641,
+  "all_valid": true,
+  "all_fit_bed": true
+}

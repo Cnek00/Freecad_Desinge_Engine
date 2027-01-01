@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<robot name="desktop_6dof_robot_arm">
+  <!-- Right-handed Z-up; base bottom center at origin (0,0,0) -->
+  <!-- Exact link dimensions: base->A2 = 0.165 m, A2->A3 = 0.280 m, A3->A5 = 0.250 m, A5->TCP = 0.100 m -->
+
+  <material name="cf_petg"><color rgba="0.16 0.17 0.19 1.0"/></material>
+  <material name="al6061"><color rgba="0.72 0.75 0.79 1.0"/></material>
+  <material name="c45"><color rgba="0.38 0.41 0.45 1.0"/></material>
+  <material name="accent_orange"><color rgba="0.90 0.42 0.12 1.0"/></material>
+
+  <link name="base_link">
+    <visual><origin xyz="0 0 0.045"/><geometry><cylinder radius="0.082" length="0.090"/></geometry><material name="cf_petg"/></visual>
+    <inertial><origin xyz="0 0 0.045"/><mass value="1.60"/><inertia ixx="0.004" iyy="0.004" izz="0.006" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="A1" type="revolute">
+    <parent link="base_link"/><child link="turret_link"/>
+    <origin xyz="0 0 0.090" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.792527" upper="2.792527" effort="10.2" velocity="1.5"/>
+  </joint>
+
+  <link name="turret_link">
+    <visual><origin xyz="0 0 0.0375"/><geometry><cylinder radius="0.068" length="0.075"/></geometry><material name="cf_petg"/></visual>
+    <inertial><origin xyz="0 0 0.0375"/><mass value="0.95"/><inertia ixx="0.002" iyy="0.002" izz="0.003" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="A2" type="revolute">
+    <parent link="turret_link"/><child link="upper_arm_link"/>
+    <origin xyz="0 0 0.075" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.785398" upper="2.094395" effort="31.2" velocity="1.2"/>
+  </joint>
+
+  <link name="upper_arm_link">
+    <visual><origin xyz="0 0 0.140"/><geometry><box size="0.056 0.064 0.280"/></geometry><material name="cf_petg"/></visual>
+    <inertial><origin xyz="0 0 0.140"/><mass value="1.00"/><inertia ixx="0.007" iyy="0.007" izz="0.001" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="A3" type="revolute">
+    <parent link="upper_arm_link"/><child link="elbow_link"/>
+    <origin xyz="0 0 0.280" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.094395" upper="2.094395" effort="9.84" velocity="1.5"/>
+  </joint>
+
+  <link name="elbow_link">
+    <visual><origin xyz="0 0 0.045"/><geometry><cylinder radius="0.042" length="0.090"/></geometry><material name="al6061"/></visual>
+    <inertial><origin xyz="0 0 0.045"/><mass value="0.60"/><inertia ixx="0.001" iyy="0.001" izz="0.0005" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="A4" type="revolute">
+    <parent link="elbow_link"/><child link="forearm_link"/>
+    <origin xyz="0 0 0.090" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.967060" upper="2.967060" effort="1.91" velocity="2.5"/>
+  </joint>
+
+  <link name="forearm_link">
+    <visual><origin xyz="0 0 0.080"/><geometry><cylinder radius="0.032" length="0.160"/></geometry><material name="cf_petg"/></visual>
+    <inertial><origin xyz="0 0 0.080"/><mass value="0.80"/><inertia ixx="0.002" iyy="0.002" izz="0.0005" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="A5" type="revolute">
+    <parent link="forearm_link"/><child link="wrist_link"/>
+    <origin xyz="0 0 0.160" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.745329" upper="1.745329" effort="1.91" velocity="2.5"/>
+  </joint>
+
+  <link name="wrist_link">
+    <visual><origin xyz="0 0 0.035"/><geometry><cylinder radius="0.025" length="0.070"/></geometry><material name="al6061"/></visual>
+    <inertial><origin xyz="0 0 0.035"/><mass value="0.30"/><inertia ixx="0.0002" iyy="0.0002" izz="0.0001" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="A6" type="revolute">
+    <parent link="wrist_link"/><child link="tcp_flange_link"/>
+    <origin xyz="0 0 0.070" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.141593" upper="3.141593" effort="0.61" velocity="3.5"/>
+  </joint>
+
+  <link name="tcp_flange_link">
+    <visual><origin xyz="0 0 0.015"/><geometry><cylinder radius="0.022" length="0.030"/></geometry><material name="accent_orange"/></visual>
+    <inertial><origin xyz="0 0 0.015"/><mass value="0.10"/><inertia ixx="0.00005" iyy="0.00005" izz="0.00005" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+
+  <joint name="tcp_fixed" type="fixed">
+    <parent link="tcp_flange_link"/><child link="tool0"/>
+    <origin xyz="0 0 0.030" rpy="0 0 0"/>
+  </joint>
+  <link name="tool0"/>
+</robot>
