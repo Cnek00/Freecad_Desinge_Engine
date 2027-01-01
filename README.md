@@ -25,9 +25,13 @@ Natural-language mechanical engineering & **FreeCAD 1.0+ / 26.x** parametric CAD
 |:---:|:---:|
 | ![GR-TECH Bionic Hand](docs/screenshots/04_grtech_bionic_hand.png) | ![Stealth Bionic Hand](docs/screenshots/05_stealth_bionic_hand.png) |
 
-| Futuristic 7-DOF Humanoid Right Arm (55 Parts) | Sculpted 3D Flower Bouquet (23 Parts) |
+| NOVA Futuristic 6-DOF Arm + 3-Jaw Gripper (92 Solids) | Sculpted 3D Flower Bouquet (23 Parts) |
 |:---:|:---:|
-| ![7-DOF Humanoid Arm](docs/screenshots/07_humanoid_right_arm_7dof.png) | ![Flower Bouquet](docs/screenshots/06_flower_bouquet.png) |
+| ![NOVA 6-DOF Arm](docs/screenshots/09_nova_arm.png) | ![Flower Bouquet](docs/screenshots/06_flower_bouquet.png) |
+
+| Futuristic 7-DOF Humanoid Right Arm (55 Parts) | |
+|:---:|:---:|
+| ![7-DOF Humanoid Arm](docs/screenshots/07_humanoid_right_arm_7dof.png) | |
 
 ---
 
@@ -39,6 +43,7 @@ Freecad_Desinge_Engine/
 ├── worker/                                      # Atomic JSON job queue worker & demo enqueuer
 ├── docs/screenshots/                            # FreeCAD 26.3.0 renders
 ├── humanoid_right_arm/                          # 7-DOF humanoid arm (spec, 5 sub-assemblies, master)
+├── nova_arm/                                    # NOVA 6-DOF CadQuery arm (py, STEP, FCStd, STL)
 ├── robot_arm_6dof/                              # 6-DOF industrial arm (CAD, URDF, FK/IK, report)
 ├── Colab Notebooks/                             # Training & dataset generation notebooks
 └── gemma4_freecad_project/

@@ -1,0 +1,11 @@
+{
+  "solids": 92,
+  "valid": 92,
+  "invalid": 0,
+  "total_volume_cm3": 3426.1,
+  "bbox_mm": [
+    192.0,
+    202.0,
+    905.2
+  ]
+}
