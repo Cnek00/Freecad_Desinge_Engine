@@ -33,6 +33,23 @@ Natural-language mechanical engineering & **FreeCAD 1.0+ / 26.x** parametric CAD
 |:---:|:---:|
 | ![7-DOF Humanoid Arm](docs/screenshots/07_humanoid_right_arm_7dof.png) | |
 
+| NOVA 6-DOF Arm — Standing Concept (Claude / CadQuery) | NOVA 6-DOF Arm — Bent Pose Concept (Claude / CadQuery) |
+|:---:|:---:|
+| ![NOVA Standing](docs/screenshots/10_nova_arm_claude_standing.jpg) | ![NOVA Bent Pose](docs/screenshots/11_nova_arm_claude_bent.jpg) |
+
+### Comparison: Claude `nova_arm` (CadQuery) vs. Our `robot_arm_6dof` (FreeCAD Design Engine)
+
+| Criterion | Claude `nova_arm` (CadQuery) | Our `robot_arm_6dof` (FreeCAD) |
+|---|---|---|
+| **CAD Solid Count & Detail** | **92 solids** (armor plates, cyan light rings, twisted helix forearm, 3-jaw articulated gripper) | **18 structural solids** (clean modular mechanical sub-assemblies) |
+| **Visual Design** | Strong sci-fi industrial concept aesthetic (with built-in color assignment in STEP) | Functional industrial block-out (dark charcoal + orange accents) |
+| **Kinematic Collision Testing** | **Included in code!** Sweeps `A2/A3/A5` every 5° + checks table (`z < 0`) and gripper jaws | Static geometry validity & bed-fit checks only (no sweep collision check yet) |
+| **Exact Link Dimensions** | `A2=165`, `A3=445` (`280 mm`), `A5=695` (`250 mm`), `TCP=795` (`100 mm`) | Exact same coordinate chain (`A2=165`, `A3=445`, `A5=695`, `TCP=795`) |
+| **Sub-Assembly Modularity** | Single `nova_arm.step` assembly export | 5 separate `.FCStd` / `.step` sub-assemblies + master + `.stl` |
+| **Torque / Mass / Electronics / Wiring** | Not included (`motorlar zarf hacmidir` — envelopes only) | **Full `SYSTEM_DESIGN.md`:** recalculated torques, motor/gear ratios, PSU/fuse/E-stop, wiring, test plan |
+| **URDF & FK/IK Software** | Not included | **Included & verified:** `robot_arm_6dof.urdf` + `kinematics_6dof.py` (`24/25` IK `<0.1 mm`, max `0.1094 mm`) |
+| **Scaling / Automation** | Standalone single script | Local **Ollama LLM + rule engine + Docker 6–10× worker queue** |
+
 ---
 
 ## Repository Structure
